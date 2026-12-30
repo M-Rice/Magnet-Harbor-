@@ -1,6 +1,30 @@
-# Magnet Harbor · 磁力港
+<p align="center">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="磁力港 Logo">
+</p>
+<h1 align="center">Magnet Harbor · 磁力港</h1>
+<p align="center">自托管的磁力播放器与下载工作台。先看目录，再决定哪一集要播放、哪一集要保存。</p>
+<p align="center">
+  <a href="https://github.com/M-Rice/Magnet-Harbor-/actions/workflows/build.yml"><img src="https://github.com/M-Rice/Magnet-Harbor-/actions/workflows/build.yml/badge.svg?branch=main&amp;event=push" alt="main 分支构建与测试状态"></a>
+  <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/latest"><img src="https://img.shields.io/github/v/release/M-Rice/Magnet-Harbor-?color=168569&amp;label=release" alt="最新正式版"></a>
+  <a href="https://github.com/M-Rice/Magnet-Harbor-/pkgs/container/magnet-harbor"><img src="https://img.shields.io/badge/GHCR-linux%2Famd64-287b9b?logo=docker&amp;logoColor=white" alt="GHCR Linux amd64 镜像"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-51677a" alt="许可证 AGPL-3.0-only"></a>
+</p>
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>　|　<a href="https://github.com/M-Rice/Magnet-Harbor-/releases/latest">下载正式版</a> · <a href="#docker-compose-快速启动">Docker 安装</a> · <a href="#功能截图">功能截图</a>
+</p>
 
-面向个人的自托管 Web 播放器与下载工作台。粘贴 BT v1 磁力链接或导入 `.torrent`，先查看文件目录，再选择播放或下载。单个视频也会等你点击播放。Go 服务内嵌 React 前端，使用 SQLite 保存任务和会话。
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/player.png">
+    <img src="docs/assets/demo.gif" width="882" alt="在工作台粘贴磁力链接，打开《海岸手记》目录，选择第二集《灯塔与帆》并在浏览器播放">
+  </picture>
+</p>
+
+演示使用本机测试节点和原创 WebM 短片，等待时间经过压缩。[查看静态画面](docs/assets/player.png)
+
+## 使用方式
+
+在自己的电脑或服务器上运行一个 Go 程序，就能从浏览器管理任务。React 界面已内嵌，SQLite 在本地保存任务和会话。即使目录里只有一个视频，也会等你点击「播放」。
 
 | 你想做什么 | 在网页上怎么操作 |
 | --- | --- |
@@ -11,9 +35,29 @@
 
 **只播放也会传输数据并使用磁盘缓存。** 它不会自动勾选整部视频做长期下载。请只使用你有权访问、保存和分享的内容。BT 网络会向对端暴露 IP 和资源标识，详见 [安全说明](SECURITY.md)。
 
+## 功能截图
+
+| 下载工作台 · 添加链接并查找任务 | 文件目录 · 逐集播放或下载 |
+| :---: | :---: |
+| [![下载工作台](docs/assets/workspace.png)](docs/assets/workspace.png) | [![文件目录与操作按钮](docs/assets/files.png)](docs/assets/files.png) |
+| **网页播放器 · 拖动进度条** | **视频库 · 导入本地文件或直链** |
+| [![网页播放器](docs/assets/player.png)](docs/assets/player.png) | [![视频库](docs/assets/library.png)](docs/assets/library.png) |
+
+<details>
+<summary>查看手机上的选集与下载界面</summary>
+<p align="center"><img src="docs/assets/mobile.png" width="320" alt="手机端文件目录，每集均可单独播放或下载"></p>
+</details>
+
 ## 免编译安装（x86-64）
 
-从 [v0.1.0 正式版](https://github.com/M-Rice/Magnet-Harbor-/releases/tag/v0.1.0) 下载 [Windows ZIP](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-windows-amd64.zip) 或 [Linux tar.gz](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-linux-amd64.tar.gz)。解压到空目录，进入 `dist`，复制 `config.example.yaml` 为 `config.yaml`。运行 `./magnet-player.exe hash-password`（Linux 为 `./magnet-player hash-password`），将完整哈希写入 `auth.admin_password_hash`。在同一目录运行 `./magnet-player.exe` 或 `./magnet-player` 即可。
+从 [v0.1.0 正式版](https://github.com/M-Rice/Magnet-Harbor-/releases/tag/v0.1.0) 选择安装包，解压后进入 `dist`，复制 `config.example.yaml` 为 `config.yaml`。
+
+| 系统 | 生成密码哈希 | 启动服务 |
+| --- | --- | --- |
+| [Windows ZIP](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-windows-amd64.zip) | `./magnet-player.exe hash-password` | `./magnet-player.exe` |
+| [Linux tar.gz](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-linux-amd64.tar.gz) | `./magnet-player hash-password` | `./magnet-player` |
+
+先生成哈希，把完整输出填到 `config.yaml` 的 `auth.admin_password_hash`，再启动服务。打开 [http://127.0.0.1:7799](http://127.0.0.1:7799)，使用 `admin` 和自己设置的原始密码登录。
 
 ## Docker Compose 快速启动
 
@@ -48,7 +92,7 @@ docker compose ps
 | `MP_STORAGE_HTTP_HOSTS` | 空 | 允许访问的公网视频主机，逗号分隔，如 `media.example.org,cdn.example.org:8443`，不要填协议或路径。 |
 | `MP_AUTH_SECURE_COOKIE` | `false` | 接入 HTTPS 反向代理后设为 `true`，保留原始 `Host` 和 Range 请求。 |
 
-修改 `.env` 后执行 `docker compose up -d --wait`。查看启动日志使用 `docker compose logs --tail 80 harbor`。停机使用 `docker compose down`；升级前先备份，再更新源码并执行 `docker compose up -d --build --wait`。**`down -v` 会移除数据卷。**
+修改 `.env` 后执行 `docker compose up -d --wait`。查看启动日志使用 `docker compose logs --tail 80 harbor`。停机使用 `docker compose down`。升级前备份数据，换用新版 Release 的 `compose.yaml`，执行 `docker compose pull` 和 `docker compose up -d --wait`。源码部署则更新源码后执行 `docker compose up -d --build --wait`。**`down -v` 会移除数据卷。**
 
 ## 从源码运行
 
