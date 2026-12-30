@@ -13,6 +13,8 @@ const docker = process.argv.includes("--compose");
 const binary = path.join(root, "dist", process.platform === "win32" ? "magnet-player.exe" : "magnet-player");
 const port = await freePort();
 const base = `http://127.0.0.1:${port}`;
+// Synchronous Compose restarts can leave stale sockets in the Node HTTP pool.
+const headersForService = { Connection: "close" };
 const password = randomBytes(24).toString("hex");
 const project = "harbor-check-" + randomBytes(6).toString("hex");
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), project));
@@ -61,7 +63,7 @@ async function start() {
   for (let i = 0; i < 100; i++) {
     if (child && child.exitCode !== null) throw Error(`Service exited with ${child.exitCode}`);
     try {
-      const page = await fetch(base, { signal: AbortSignal.timeout(3000) });
+      const page = await fetch(base, { headers: headersForService, signal: AbortSignal.timeout(3000) });
       assert.match(await page.text(), /id="root"/);
       return;
     } catch (error) {
@@ -84,7 +86,7 @@ async function stop(final) {
 async function request(route, status, method = "GET", body, headers) {
   const response = await fetch(base + "/api/" + route, {
     method, body, signal: AbortSignal.timeout(10000),
-    headers: { "Content-Type": "application/json", Cookie: cookie ?? "", Origin: base, ...headers },
+    headers: { ...headersForService, "Content-Type": "application/json", Cookie: cookie ?? "", Origin: base, ...headers },
   });
   assert.equal(response.status, status, `${method} ${route}: ${response.status}`);
   return response;
@@ -92,9 +94,10 @@ async function request(route, status, method = "GET", body, headers) {
 
 async function login() {
   cookie = undefined;
-  await request("library", 401);
+  await (await request("library", 401)).arrayBuffer();
   const login = await request("auth/login", 200, "POST", JSON.stringify({ username: "admin", password }));
   cookie = login.headers.get("set-cookie").split(";")[0];
+  await login.arrayBuffer();
   assert.ok(cookie.startsWith("mp_session="));
   return (await (await request("library", 200)).json()).videos;
 }
@@ -110,9 +113,11 @@ async function check() {
     "Content-Type": "application/octet-stream", "X-Video-Name": "check.mp4",
   });
   const { id } = await upload.json();
+  console.log("PASS: fresh installation, authentication and upload. Recreating service with retained data.");
   await stop(false);
   await start();
   assert.deepEqual((await login()).map((video) => video.id), [id]);
+  console.log("PASS: uploaded media survived recreation and is visible after login.");
   const file = `tasks/${id}/files/0/`;
   const range = await request(file + "stream", 206, "GET", undefined, { Range: "bytes=100-999" });
   assert.equal(range.headers.get("content-range"), "bytes 100-999/65536");
