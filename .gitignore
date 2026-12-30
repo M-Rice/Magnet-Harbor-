@@ -1,4 +1,5 @@
 .env*
+/compose.release.yaml
 !.env.example
 config*.yaml
 config*.yml

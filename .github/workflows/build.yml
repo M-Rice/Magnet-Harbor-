@@ -3,6 +3,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the stable version from web/package.json (main only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,9 +64,15 @@ jobs:
         run: |
           mkdir package
           git archive --format=tar.gz --prefix=magnet-harbor/ -o package/source.tar.gz HEAD
-          tar -czf "package/magnet-harbor-${RUNNER_OS}-amd64.tar.gz" -C dist .
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            7z a -tzip package/windows-amd64.zip dist
+            7z t package/windows-amd64.zip
+          else
+            tar -czf package/linux-amd64.tar.gz dist
+            tar -tzf package/linux-amd64.tar.gz | grep -Fx dist/magnet-player
+          fi
           cd package
-          sha256sum *.tar.gz > SHA256SUMS
+          sha256sum * > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: magnet-harbor-${{ runner.os }}-${{ github.sha }}
@@ -81,3 +92,49 @@ jobs:
           node-version: 24
       - run: docker compose --env-file .env.example config --quiet
       - run: node scripts/check-install.mjs --compose
+        if: inputs.publish != true
+      - name: Test the exact image and Compose file for distribution
+        if: inputs.publish == true
+        run: |
+          image=$(node scripts/release-compose.mjs)
+          docker build -t "$image" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.version=${image##*:}" \
+            --label org.opencontainers.image.licenses=AGPL-3.0-only .
+          mkdir package
+          cp compose.release.yaml package/compose.yaml
+          docker save "$image" | gzip -n > package/docker-linux-amd64.tar.gz
+          docker image rm "$image"
+          docker load -i package/docker-linux-amd64.tar.gz
+          node scripts/check-install.mjs --prebuilt
+          cd package
+          sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: inputs.publish == true
+        with:
+          name: container-${{ github.sha }}
+          path: package/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'M-Rice/Magnet-Harbor-'
+    needs: [native, container]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    concurrency: publish-stable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+      - name: Publish verified binaries, matching source and container
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish.sh

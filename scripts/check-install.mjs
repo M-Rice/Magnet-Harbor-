@@ -9,7 +9,9 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 const root = path.resolve(import.meta.dirname, "..");
-const docker = process.argv.includes("--compose");
+const prebuilt = process.argv.includes("--prebuilt");
+const docker = prebuilt || process.argv.includes("--compose");
+const composeFile = prebuilt ? "compose.release.yaml" : "compose.yaml";
 const binary = path.join(root, "dist", process.platform === "win32" ? "magnet-player.exe" : "magnet-player");
 const port = await freePort();
 const base = `http://127.0.0.1:${port}`;
@@ -33,7 +35,7 @@ async function freePort() {
 }
 
 function compose(args, input) {
-  return execFileSync("docker", ["compose", "-f", "compose.yaml", "--env-file", dotEnv, "-p", project, ...args], {
+  return execFileSync("docker", ["compose", "-f", composeFile, "--env-file", dotEnv, "-p", project, ...args], {
     cwd: root, env, input, encoding: "utf8", stdio: ["pipe", input ? "pipe" : "inherit", "inherit"],
   });
 }
@@ -43,7 +45,7 @@ async function configure() {
   if (docker) {
     await fs.writeFile(dotEnv, `HARBOR_PORT=${port}\nMP_BT_LISTEN_PORT=${await freePort()}\n`, { mode: 0o600 });
     compose(["config", "--quiet"]);
-    compose(["build"]);
+    if (!prebuilt) compose(["build"]);
     const hash = compose(["run", "--rm", "--no-deps", "-T", "harbor", "hash-password"], input).trim();
     assert.ok(/^\$2[aby]\$\d\d\$.{53}$/.test(hash));
     await fs.appendFile(dotEnv, `MP_AUTH_ADMIN_PASSWORD_HASH='${hash}'\n`);

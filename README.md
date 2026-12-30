@@ -11,17 +11,22 @@
 
 **只播放也会传输数据并使用磁盘缓存。** 它不会自动勾选整部视频做长期下载。请只使用你有权访问、保存和分享的内容。BT 网络会向对端暴露 IP 和资源标识，详见 [安全说明](SECURITY.md)。
 
+## 免编译安装（x86-64）
+
+从 [v0.1.0 正式版](https://github.com/M-Rice/Magnet-Harbor-/releases/tag/v0.1.0) 下载 [Windows ZIP](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-windows-amd64.zip) 或 [Linux tar.gz](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-linux-amd64.tar.gz)。解压到空目录，进入 `dist`，复制 `config.example.yaml` 为 `config.yaml`。运行 `./magnet-player.exe hash-password`（Linux 为 `./magnet-player hash-password`），将完整哈希写入 `auth.admin_password_hash`。在同一目录运行 `./magnet-player.exe` 或 `./magnet-player` 即可。
+
 ## Docker Compose 快速启动
 
-需要 Docker Engine 或 Docker Desktop，使用支持 `up --wait` 的 Compose v2 或更高版本。进入仓库根目录。首次安装时复制示例，升级时保留已有 `.env`。
+需要 Docker Engine 或 Docker Desktop，使用支持 `up --wait` 的 Compose v2 或更高版本。将 Release 附件 [compose.yaml](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/compose.yaml) 与 [env.example](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/env.example) 保存到同一空目录。首次安装时将 `env.example` 复制为 `.env`，升级时保留已有 `.env` 和原目录名。
+
+固定版本镜像为 `ghcr.io/m-rice/magnet-harbor:v0.1.0`（Linux amd64）。无法访问 GHCR 时，下载 [离线镜像](https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-docker-linux-amd64.tar.gz)，用 `docker load -i magnet-harbor-v0.1.0-docker-linux-amd64.tar.gz` 代替下方的 `docker compose pull`。如需从源码构建，请在仓库根目录使用仓库自带的 `compose.yaml`，复制 `.env.example` 为 `.env`，用 `docker compose build` 代替拉取。
 
 ```sh
-cp .env.example .env
-docker compose build
+docker compose pull
 docker compose run --rm --no-deps harbor hash-password
 ```
 
-PowerShell 可用 `Copy-Item .env.example .env`。按提示输入自己设置的密码（UTF-8 编码后 12～72 字节）。复制命令输出的整行 bcrypt 哈希，填到 `.env` 的单引号之间，保留所有 `$` 字符：
+按提示输入自己设置的密码（UTF-8 编码后 12～72 字节）。复制命令输出的整行 bcrypt 哈希，填到 `.env` 的单引号之间，保留所有 `$` 字符：
 
 ```dotenv
 MP_AUTH_ADMIN_PASSWORD_HASH='在这里粘贴完整哈希'
@@ -96,7 +101,7 @@ node scripts/check-install.mjs --compose
 
 第一条检查原生程序，第二条需要 Docker。两者使用独立随机凭据，验证登录、上传、重启持久化、分段读取和整文件下载。实际解码与拖动由 [浏览器测试](CONTRIBUTING.md) 覆盖。
 
-[GitHub Actions](.github/workflows/build.yml) 在推送、PR 和手动触发时执行 Windows、Linux 构建以及容器验证。通过的原生构建将程序包、对应源码和 `SHA256SUMS` 保存在该次运行的 Artifacts 中 14 天，无需发布令牌。构建不会自动发布 Release 或推送镜像。
+[GitHub Actions](.github/workflows/build.yml) 在推送、PR 和手动触发时执行 Windows、Linux 构建以及容器验证。普通构建的 Artifacts 保留 14 天。正式版附件保存在 [Releases](https://github.com/M-Rice/Magnet-Harbor-/releases)，包含程序、离线镜像、配置、对应源码和 `SHA256SUMS`。仅当维护者在上游 `main` 分支手动勾选 `publish` 并通过全部验证时才发布版本。
 
 ## 许可证
 
