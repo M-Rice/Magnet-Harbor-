@@ -97,7 +97,7 @@ jobs:
         if: inputs.publish == true
         run: |
           image=$(node scripts/release-compose.mjs)
-          docker build -t "$image" \
+          docker build --platform linux/amd64 --provenance=false -t "$image" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.version=${image##*:}" \
@@ -134,7 +134,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: incoming
-      - name: Publish verified binaries, matching source and container
+      - name: Publish verified binaries, matching source and offline image
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish.sh
+      - name: Push and verify the Linux amd64 image on GHCR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-image.sh
