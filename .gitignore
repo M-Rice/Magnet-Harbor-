@@ -19,6 +19,7 @@ secrets/
 *.torrent
 *.magnet
 *.mp4
+!docs/assets/walkthrough.mp4
 *.mkv
 *.webm
 *.mov

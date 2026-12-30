@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>磁力港 Magnet Harbor · 自托管磁力播放器与下载工作台</title>
+  <meta name="description" content="在自己的电脑或服务器上运行磁力港，浏览磁力链接和种子文件的目录，逐集播放或下载。查看功能演示、Docker Compose 部署命令和 Windows、Linux 安装指南。">
+  <meta name="theme-color" content="#08141f">
+  <link rel="canonical" href="https://m-rice.github.io/Magnet-Harbor-/">
+  <meta property="og:title" content="磁力港 · Magnet Harbor">
+  <meta property="og:description" content="自托管磁力播放器与下载工作台。先看目录，再选集播放或下载。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://m-rice.github.io/Magnet-Harbor-/">
+  <meta property="og:image" content="https://m-rice.github.io/Magnet-Harbor-/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.43c.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.39-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.14-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.7 10.7 0 0 1 5.51 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91a4.26 4.26 0 0 1 1.14 2.95c0 4.23-2.58 5.15-5.03 5.43.39.34.74 1.01.74 2.04v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="41" height="41">Magnet Harbor</a>
+      <nav aria-label="主导航">
+        <a href="#demo">功能演示</a><a href="#install">安装指南</a><a href="#releases">版本下载</a>
+      </nav>
+      <a class="repo" href="https://github.com/M-Rice/Magnet-Harbor-"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <a class="version" href="https://github.com/M-Rice/Magnet-Harbor-/releases/tag/v0.1.0">v0.1.0 正式版 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h1 id="title">磁力港</h1>
+        <p class="tagline">自托管的磁力播放器与下载工作台</p>
+        <p>粘贴磁力链接或导入种子，先看目录，再选集播放或下载。</p>
+        <div class="actions">
+          <a class="button primary" href="#install"><svg aria-hidden="true"><use href="#download"/></svg>开始安装</a>
+          <button class="button" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>观看演示</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="demo">
+      <div class="heading">
+        <h2>功能演示</h2>
+        <div class="switcher" aria-label="选择演示内容" role="group">
+          <button aria-controls="movie" aria-pressed="true">操作录像</button>
+          <button aria-controls="directory">文件目录</button>
+          <button aria-controls="player">在线播放</button>
+          <button aria-controls="library">视频库</button>
+        </div>
+      </div>
+      <div class="preview">
+        <figure id="movie">
+          <video controls playsinline muted preload="none" poster="assets/player.png" width="882" height="660" aria-label="磁力港无声操作演示：解析磁力链接、展开文件夹并播放第二集" aria-describedby="description" src="assets/walkthrough.mp4"></video>
+          <figcaption id="description">在工作台添加磁力链接，打开《海岸手记》目录，点击第二集旁的「播放」。录像使用本地测试节点，已缩短等待时间。<a href="assets/demo.gif">查看动图</a></figcaption>
+        </figure>
+        <figure id="directory">
+          <a href="assets/files.png"><img loading="lazy" src="assets/files.png" alt="海岸手记文件列表，每集右侧有播放和下载按钮"></a>
+          <figcaption>先浏览文件夹，再选择单个文件播放或下载。只有勾选并提交批量下载，才会创建服务器下载任务。<a href="assets/mobile.png">查看手机界面</a></figcaption>
+        </figure>
+        <figure id="player">
+          <a href="assets/player.png"><img loading="lazy" src="assets/player.png" alt="浏览器播放灯塔与帆，底部显示播放进度"></a>
+          <figcaption>在浏览器里拖动进度条，按需读取视频分片。播放会产生磁盘缓存，速度取决于可用节点和网络。</figcaption>
+        </figure>
+        <figure id="library">
+          <a href="assets/library.png"><img loading="lazy" src="assets/library.png" alt="视频库提供本地视频导入和 HTTP 视频源入口"></a>
+          <figcaption>导入已有视频或添加允许的 HTTP(S) 视频直链。即使没有做种者，也能从这些独立来源播放。</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap block" id="install">
+      <div class="heading">
+        <h2>安装指南</h2>
+        <div class="switcher" role="group" aria-label="选择安装方式">
+          <button aria-controls="docker" aria-pressed="true">Docker</button>
+          <button aria-controls="windows">Windows</button>
+          <button aria-controls="linux">Linux</button>
+        </div>
+      </div>
+      <article id="docker">
+        <h3>Docker Compose · 首次部署</h3>
+        <p>适用于 Linux x86-64，需安装 Bash、curl、Docker 和支持 <code>up --wait</code> 的 Compose v2。复制到终端执行，按提示设置管理员密码（UTF-8 编码后 12～72 字节）。</p>
+        <div class="terminal">
+          <div class="toolbar">Bash · v0.1.0 <button class="copy" aria-label="复制 Docker 部署命令"><svg aria-hidden="true"><use href="#copy"/></svg><span>复制部署命令</span></button></div>
+          <pre tabindex="0"><code>(
+  set -euo pipefail
+  umask 077
+  mkdir magnet-harbor
+  cd magnet-harbor
+  release='https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0'
+  curl -fsSL "$release/compose.yaml" -o compose.yaml
+  docker compose pull
+  read -rsp '设置管理员密码: ' password &lt; /dev/tty
+  echo
+  hash=$(printf '%s\n' "$password" | docker compose run --rm -T --no-deps harbor hash-password)
+  unset password
+  [[ $hash == '$2'* &amp;&amp; ${#hash} == 60 ]] || exit 1
+  printf "MP_AUTH_ADMIN_PASSWORD_HASH='%s'\n" "$hash" &gt; .env
+  docker compose up -d --wait
+)</code></pre>
+        </div>
+        <p>命令会新建 <code>magnet-harbor</code> 目录，只将密码哈希写入 <code>.env</code>。若目录已存在，命令会停止。升级时请保留原目录和配置，参阅<a href="https://github.com/M-Rice/Magnet-Harbor-#docker-compose-快速启动">手动安装与升级</a>。</p>
+      </article>
+      <article id="windows">
+        <h3>Windows · x86-64</h3>
+        <ol>
+          <li><a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-windows-amd64.zip">下载 Windows ZIP</a>，解压后在 <code>dist</code> 目录打开 PowerShell。</li>
+          <li>首次安装时执行以下命令，确认复制配置后，按提示设置 12～72 字节的管理员密码。
+            <div class="terminal"><div class="toolbar">PowerShell <button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg><span>复制命令</span></button></div>
+              <pre tabindex="0"><code>Copy-Item .\config.example.yaml .\config.yaml -Confirm
+.\magnet-player.exe hash-password</code></pre>
+            </div>
+          </li>
+          <li>将输出的整行哈希粘贴到 <code>config.yaml</code> 中 <code>auth.admin_password_hash</code> 的引号内，保存后运行 <code>.\magnet-player.exe</code>。保持窗口打开。</li>
+        </ol>
+      </article>
+      <article id="linux">
+        <h3>Linux · x86-64</h3>
+        <ol>
+          <li><a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-linux-amd64.tar.gz">下载 Linux 压缩包</a>，解压后进入 <code>dist</code> 目录。</li>
+          <li>首次安装时执行以下命令，按提示设置 12～72 字节的管理员密码。
+            <div class="terminal"><div class="toolbar">Shell <button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg><span>复制命令</span></button></div>
+              <pre tabindex="0"><code>cp -n config.example.yaml config.yaml
+./magnet-player hash-password</code></pre>
+            </div>
+          </li>
+          <li>把完整哈希填入 <code>config.yaml</code> 中 <code>auth.admin_password_hash</code> 的引号内，保存后运行 <code>./magnet-player</code>。保持进程运行。</li>
+        </ol>
+      </article>
+      <p class="login">启动后，在运行服务的电脑上打开 <a href="http://127.0.0.1:7799/">http://127.0.0.1:7799</a>，用 <code>admin</code> 和刚设置的密码登录。首次使用可在视频库导入自己的 MP4 或 WebM 试播。</p>
+      <div role="status" id="notice"></div>
+    </section>
+    <section class="wrap block" id="releases">
+      <div class="heading">
+        <h2>版本下载 <small>v0.1.0</small></h2>
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases">所有版本 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="downloads">
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-windows-amd64.zip">Windows <span>x86-64 · ZIP · 9.5 MiB</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-linux-amd64.tar.gz">Linux <span>x86-64 · TAR.GZ · 9.8 MiB</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-docker-linux-amd64.tar.gz">Docker 离线镜像 <span>Linux amd64 · TAR.GZ · 14 MiB</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+      </div>
+      <p class="extra">
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/compose.yaml">compose.yaml</a>
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/env.example">env.example</a>
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/SHA256SUMS">SHA256 校验值</a>
+        <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/download/v0.1.0/magnet-harbor-v0.1.0-source.tar.gz">对应源码</a>
+      </p>
+    </section>
+    <section class="wrap block" id="help">
+      <h2>常见问题</h2>
+      <details><summary>为什么能看到文件目录，却一直无法播放？</summary><p>目录只包含文件信息。播放还需要节点提供对应的视频分片，浏览器也要能解码。若资源没有可用节点，可导入自己的视频或使用已授权的 HTTP 直链。</p></details>
+      <details><summary>只播放会下载整个文件吗？</summary><p>播放按需读取分片，会占用流量和磁盘缓存，但不会自动创建整集下载任务。点击单个文件的下载按钮会保存到浏览器指定的位置。</p></details>
+      <details><summary>数据存在哪里？</summary><p>原生程序默认写入配置旁的 <code>data/</code> 目录。Docker 使用挂载到 <code>/app/data</code> 的命名卷。升级前停服并备份数据和配置，避免使用会删除数据卷的 <code>docker compose down -v</code>。</p></details>
+      <details><summary>如何在服务器上访问？</summary><p>默认仅监听本机网页端口 7799。远程使用可配置 SSH 隧道或 HTTPS 反向代理，保留 Host 和 Range 请求。BT 通信另用 TCP/UDP 42069。请仅访问有权使用的内容，详见<a href="https://github.com/M-Rice/Magnet-Harbor-/blob/main/SECURITY.md">安全说明</a>。</p></details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">Magnet Harbor</a>
+    <a href="https://github.com/M-Rice/Magnet-Harbor-/blob/main/LICENSE">AGPL-3.0-only</a>
+    <a href="https://github.com/M-Rice/Magnet-Harbor-/blob/main/README.en.md" lang="en">English docs</a>
+    <a href="https://github.com/M-Rice/Magnet-Harbor-/issues">问题反馈</a>
+  </footer>
+</body>
+</html>

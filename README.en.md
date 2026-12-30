@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-51677a" alt="AGPL-3.0-only license"></a>
 </p>
 <p align="center">
-  <a href="README.md">简体中文</a> · <strong>English</strong>　|　<a href="https://github.com/M-Rice/Magnet-Harbor-/releases/latest">Download</a> · <a href="#docker-compose">Docker Compose</a> · <a href="#screenshots">Screenshots</a>
+  <a href="README.md">简体中文</a> · <strong>English</strong>　|　<a href="https://m-rice.github.io/Magnet-Harbor-/">Website (中文)</a> · <a href="https://github.com/M-Rice/Magnet-Harbor-/releases/latest">Download</a> · <a href="#docker-compose">Docker Compose</a> · <a href="#screenshots">Screenshots</a>
 </p>
 
 <p align="center">
