@@ -1,0 +1,222 @@
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 44px;
+  margin-top: 24px;
+}
+.back-link:hover {
+  color: var(--accent);
+}
+.detail-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  align-items: center;
+  margin: 22px 0 28px;
+}
+.detail-heading h1 {
+  font-size: 29px;
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+}
+.detail-heading .eyebrow {
+  margin-bottom: 10px;
+}
+.detail-progress {
+  padding: 24px 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.progress-heading > strong {
+  font-size: 29px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.progress-heading em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--quiet);
+}
+.detail-progress .progress-track {
+  height: 4px;
+}
+.detail-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.detail-metrics > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.detail-metrics > span:last-child {
+  margin-left: auto;
+  color: var(--quiet);
+}
+.files-panel {
+  margin-top: 32px;
+  padding: 22px 0 0;
+}
+.files-panel > .section-heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.file-folder {
+  padding-top: 7px;
+}
+.file-folder summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 12px;
+  list-style: none;
+}
+.file-folder summary svg {
+  color: #b2c9d5;
+}
+.file-folder summary > small {
+  font-size: 10px;
+  color: var(--quiet);
+  margin-left: auto;
+}
+.folder-children {
+  padding-left: 22px;
+  border-left: 1px solid #273e4a;
+  margin-left: 10px;
+}
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #23333e;
+  gap: 12px;
+  padding: 15px 0;
+}
+.file-label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+.file-label > svg {
+  color: var(--quiet);
+  flex-shrink: 0;
+}
+.file-label > span {
+  min-width: 0;
+}
+.file-label strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.file-label small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--quiet);
+  margin-top: 8px;
+}
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.selection-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0;
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 80px;
+}
+.selection-footer strong {
+  margin-left: 12px;
+  color: var(--text);
+  font-weight: 500;
+}
+.resource-info {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.resource-info > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.resource-info h2 {
+  font-size: 16px;
+}
+.resource-info dl {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
+  gap: 18px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.resource-info dt {
+  color: var(--quiet);
+}
+.resource-info dd {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.resource-info .magnet-text {
+  font-size: 10px;
+  max-height: 100px;
+  overflow: auto;
+}
+.metadata-wait {
+  text-align: center;
+  padding: 65px 10px;
+}
+.metadata-wait h2 {
+  font-size: 18px;
+  margin: 20px 0 13px;
+}
+.metadata-wait p {
+  color: var(--quiet);
+  line-height: 2;
+  font-size: 12px;
+}
+.radar-ring {
+  display: inline-block;
+  border: 1px solid #64e0c266;
+  box-shadow:
+    0 0 0 12px #64e0c208,
+    0 0 0 25px #64e0c204;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #64e0c222;
+}

@@ -1,0 +1,23 @@
+services:
+  harbor:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 20s
+    environment:
+      MP_AUTH_ADMIN_PASSWORD_HASH: "${MP_AUTH_ADMIN_PASSWORD_HASH:-}"
+      MP_AUTH_SECURE_COOKIE: "${MP_AUTH_SECURE_COOKIE:-false}"
+      MP_BT_LISTEN_PORT: "${MP_BT_LISTEN_PORT:-42069}"
+      MP_STORAGE_HTTP_HOSTS: "${MP_STORAGE_HTTP_HOSTS:-}"
+    ports:
+      - "127.0.0.1:${HARBOR_PORT:-7799}:8080"
+      - "${MP_BT_LISTEN_PORT:-42069}:${MP_BT_LISTEN_PORT:-42069}/tcp"
+      - "${MP_BT_LISTEN_PORT:-42069}:${MP_BT_LISTEN_PORT:-42069}/udp"
+    volumes:
+      - media:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  media:

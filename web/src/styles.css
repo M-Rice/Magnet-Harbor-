@@ -1,0 +1,12 @@
+@import "./styles/base.css";
+@import "./styles/login.css";
+@import "./styles/workspace.css";
+@import "./styles/task-list.css";
+@import "./styles/detail.css";
+@import "./styles/dialog.css";
+@import "./styles/player.css";
+@import "./styles/workspace-responsive.css";
+@import "./styles/detail-responsive.css";
+@import "./styles/playback-options.css";
+@import "./styles/torrent-import.css";
+@import "./styles/library.css";

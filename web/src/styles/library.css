@@ -1,0 +1,155 @@
+.resource-source {
+  flex-wrap: wrap;
+}
+.library-link {
+  margin-left: auto;
+  font-size: 13px;
+}
+.library-note,
+.library-empty {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 10px 0 22px;
+}
+.library-import,
+.source-match {
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 20px 0 30px;
+  min-width: 0;
+}
+.library-import fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.library-heading,
+.library-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.library-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.library-row {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+}
+.library-row > svg,
+.source-match svg {
+  color: var(--accent);
+}
+.library-row h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+.library-row > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.library-row .error-message {
+  width: 100%;
+}
+.library-heading small,
+.library-row small,
+.library-url small,
+.source-match small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.library-success,
+.source-match small.library-success {
+  color: var(--accent);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.library-import .library-success {
+  margin-top: 12px;
+}
+.library-url {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.library-url small {
+  grid-column: 1/-1;
+}
+.library-url input:not([type="checkbox"]),
+.source-match select {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 8px;
+  min-height: 46px;
+}
+.library-url input:not([type="checkbox"]):focus,
+.source-match select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.source-match {
+  padding: 12px 20px 18px;
+}
+.source-match .library-heading {
+  margin-bottom: 2px;
+}
+.source-match strong,
+.source-match .library-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.source-match label {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .library-import,
+  .source-match {
+    padding: 16px;
+  }
+  .library-row .button-group {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .library-url,
+  .source-match label {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .library-heading {
+    gap: 6px;
+  }
+  .resource-source:has(.library-link) {
+    gap: 4px;
+  }
+  .resource-source:has(.library-link) button {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .resource-source:has(.library-link) svg {
+    display: none;
+  }
+}

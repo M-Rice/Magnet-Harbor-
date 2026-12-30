@@ -1,0 +1,213 @@
+.single-video {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px;
+  margin-top: 28px;
+  border: 1px solid #3b665f;
+  border-radius: 10px;
+  background: linear-gradient(115deg, #172d32, var(--surface));
+}
+.single-video-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  height: 72px;
+  color: var(--accent);
+  border-radius: 10px;
+  background: #64e0c213;
+}
+.single-video-copy {
+  flex: 1;
+  min-width: 0;
+}
+.single-video-copy .eyebrow {
+  margin-bottom: 9px;
+}
+.single-video-copy h2 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.single-video-copy p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.catalog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.catalog-actions a {
+  justify-content: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.file-download {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.file-download a[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: wait;
+}
+.file-download-status:not(:empty) {
+  max-width: 14rem;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.video-picker {
+  margin-top: 34px;
+}
+.video-picker h2 {
+  font-size: 20px;
+}
+.video-picker h2 > span {
+  color: var(--accent);
+  margin-left: 8px;
+  font-size: 13px;
+}
+.catalog-heading {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.resource-source.catalog-filter {
+  margin: 0;
+}
+.video-directory {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.video-directory > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  list-style: none;
+}
+.video-directory > summary > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.video-directory > summary > small {
+  flex-shrink: 0;
+  color: var(--quiet);
+}
+.video-choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+  background: #14232d;
+}
+.video-choice > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.catalog-file {
+  flex: 1;
+  min-width: 0;
+}
+.video-choice strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.video-choice small {
+  display: block;
+  margin-top: 8px;
+  color: var(--quiet);
+  font-size: 11px;
+}
+.download-management {
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+}
+.download-management > summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 60px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+}
+.download-management > summary small {
+  margin-left: auto;
+  color: var(--quiet);
+}
+.download-management .files-panel {
+  margin-top: 0;
+  padding-top: 0;
+}
+.playback-start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid #64e0c288;
+  border-radius: 28px;
+  background: #102724ee;
+  color: #e7fff8;
+  box-shadow: 0 8px 30px #0006;
+}
+@media (max-width: 650px) {
+  .single-video {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+  }
+  .single-video-icon {
+    flex-basis: 48px;
+    height: 58px;
+  }
+  .single-video-copy {
+    flex-basis: calc(100% - 64px);
+  }
+  .single-video-copy h2 {
+    font-size: 17px;
+  }
+  .single-video > .catalog-actions {
+    width: 100%;
+  }
+  .catalog-actions > a {
+    flex: 1;
+  }
+  .single-video .file-download {
+    flex: 1;
+  }
+  .single-video .file-download a {
+    width: 100%;
+  }
+  .video-choice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 12px;
+  }
+  .video-choice .catalog-actions {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .file-download-status:not(:empty) {
+    max-width: 9rem;
+  }
+}

@@ -1,0 +1,127 @@
+.login-page {
+  max-width: 1100px;
+  margin: auto;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 70px;
+  gap: 110px;
+}
+.login-art {
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--accent);
+}
+.login-art > svg {
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 0 45px #64e0c244);
+}
+.login-art > span {
+  position: absolute;
+  bottom: 30px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+.orbit {
+  position: absolute;
+  border: 1px solid #365361;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  transform: rotate(-25deg) scaleY(0.55);
+}
+.orbit-two {
+  transform: rotate(50deg) scaleY(0.65);
+  border-color: #294550;
+  width: 350px;
+  height: 350px;
+}
+.login-panel h1 {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+.login-panel > p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+.login-panel form {
+  margin: 34px 0;
+}
+.login-panel label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.password-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 16px;
+  color: var(--quiet);
+}
+.password-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #64e0c211;
+}
+.account-field {
+  margin-bottom: 20px;
+}
+.password-field input {
+  height: 50px;
+  flex: 1;
+  min-width: 0;
+}
+.login-submit {
+  width: 100%;
+  margin-top: 20px;
+  justify-content: space-between;
+}
+.login-panel .caption {
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    max-width: 470px;
+    padding: 35px 26px;
+    gap: 15px;
+  }
+  .login-art {
+    height: 160px;
+  }
+  .login-art > span {
+    display: none;
+  }
+  .orbit {
+    width: 150px;
+    height: 150px;
+  }
+  .orbit-two {
+    width: 190px;
+    height: 190px;
+  }
+  .login-art > svg {
+    width: 48px;
+  }
+  .login-panel h1 {
+    font-size: 36px;
+  }
+  .login-panel label,
+  .login-panel input {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 29px;
+  }
+  .standalone-loading {
+    margin: 70px auto;
+  }
+}

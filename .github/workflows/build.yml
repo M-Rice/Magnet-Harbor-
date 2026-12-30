@@ -1,0 +1,83 @@
+name: Build and verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+      - name: Build on Linux
+        if: runner.os == 'Linux'
+        run: sh scripts/build.sh
+      - name: Build on Windows
+        if: runner.os == 'Windows'
+        run: ./scripts/build.ps1
+      - run: pnpm --dir web run lint
+      - run: pnpm --dir web run format:check
+      - run: pnpm --dir web test
+      - run: go mod verify
+        working-directory: server
+      - run: go vet ./...
+        working-directory: server
+      - run: go test ./...
+        working-directory: server
+      - run: node scripts/check-install.mjs
+      - name: Browser playback and torrent import
+        if: runner.os == 'Linux'
+        working-directory: web
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm run test:e2e
+          pnpm run test:import
+      - name: Package matching source and binaries
+        shell: bash
+        run: |
+          mkdir package
+          git archive --format=tar.gz --prefix=magnet-harbor/ -o package/source.tar.gz HEAD
+          tar -czf "package/magnet-harbor-${RUNNER_OS}-amd64.tar.gz" -C dist .
+          cd package
+          sha256sum *.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: magnet-harbor-${{ runner.os }}-${{ github.sha }}
+          path: package/
+          if-no-files-found: error
+          retention-days: 14
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: docker compose --env-file .env.example config --quiet
+      - run: node scripts/check-install.mjs --compose

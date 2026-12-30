@@ -1,0 +1,48 @@
+server:
+  listen: "127.0.0.1:7799"
+  base_url: ""
+storage:
+  library_gb: 10
+  media_cache_mb: 1024
+  http_hosts: [] # 仅允许明确列出的公网主机
+  data_dir: "./data"
+  download_dir: "./data/downloads"
+  db_path: "./data/app.db"
+  disk_quota_gb: 200
+bt:
+  listen_port: 42069
+  seed: false
+  max_active_tasks: 3
+  max_tasks: 100
+  max_connections_per_torrent: 80
+  metadata_timeout: "30m"
+  public_metadata_cache: false
+  upload_rate_limit_kbps: 0
+  download_rate_limit_kbps: 0
+  metadata_sources: []
+  refresh_trackers: false
+  extra_trackers:
+    - "udp://tracker.opentrackr.org:1337/announce"
+    - "udp://tracker.torrent.eu.org:451/announce"
+    - "udp://open.stealth.si:80/announce"
+    - "udp://exodus.desync.com:6969/announce"
+    - "udp://open.demonii.com:1337/announce"
+    - "udp://open.tracker.cl:1337/announce"
+    - "udp://explodie.org:6969/announce"
+    - "http://tracker.opentrackr.org:1337/announce"
+stream:
+  torrserver_port: 0 # 配好本机专用 TorrServer 后改为 17880
+  fallback_after: "8s"
+  fallback_timeout: "180s"
+  readahead_mb: 16
+  read_timeout: "60s"
+  auto_resume: true
+  max_connections: 3
+auth:
+  enabled: true
+  admin_username: "admin"
+  admin_password_hash: ""
+  session_ttl: "168h"
+  secure_cookie: false
+log:
+  level: "info"

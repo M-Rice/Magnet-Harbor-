@@ -1,0 +1,125 @@
+@media (max-width: 600px) {
+  .back-link {
+    margin-top: 16px;
+  }
+  .detail-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .detail-heading h1 {
+    font-size: 22px;
+  }
+  .detail-heading .button-group {
+    margin-left: auto;
+  }
+  .detail-progress {
+    padding: 19px 16px;
+  }
+  .detail-metrics {
+    gap: 13px;
+  }
+  .detail-metrics > span:last-child {
+    margin-left: 0;
+  }
+  .progress-heading {
+    font-size: 12px;
+  }
+  .progress-heading > strong {
+    font-size: 25px;
+  }
+  .folder-children {
+    padding-left: 10px;
+    margin-left: 5px;
+  }
+  .file-row {
+    gap: 4px;
+  }
+  .file-label {
+    gap: 8px;
+  }
+  .file-label strong {
+    font-size: 11px;
+  }
+  .file-label small {
+    font-size: 9px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .file-label > svg {
+    display: none;
+  }
+  .file-actions {
+    gap: 0;
+  }
+  .file-actions .text-button {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .file-actions .icon-button {
+    min-width: 38px;
+    padding: 7px;
+  }
+  .resource-info dl {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .resource-info .mono {
+    font-size: 10px;
+  }
+  .selection-footer > .button-group {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .player-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .player-heading h1 {
+    font-size: 20px;
+  }
+  .video-shell {
+    border-radius: 8px;
+    aspect-ratio: 4/3;
+  }
+  .buffer-hint {
+    font-size: 10px;
+    top: 12px;
+    left: 12px;
+  }
+  .player-error h2 {
+    font-size: 17px;
+  }
+  .player-error p {
+    font-size: 11px;
+    margin: 10px 0 15px;
+  }
+  .player-error .button-group {
+    gap: 6px;
+  }
+  .player-error .primary-button,
+  .player-error .quiet-button {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+  .playback-progress {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .playback-progress > .progress-track {
+    flex-basis: calc(100% - 150px);
+  }
+  .playback-progress > strong {
+    margin-left: auto;
+  }
+  .resume-hint {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .confirm-dialog {
+    padding: 27px 23px;
+  }
+  .confirm-dialog h2 {
+    font-size: 20px;
+  }
+}

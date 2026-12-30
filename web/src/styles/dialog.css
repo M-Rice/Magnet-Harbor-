@@ -1,0 +1,54 @@
+.confirm-dialog {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid #39505f;
+  border-radius: 14px;
+  width: min(480px, calc(100% - 36px));
+  padding: 32px;
+  position: fixed;
+  max-height: 90dvh;
+  overflow: auto;
+}
+.confirm-dialog::backdrop {
+  background: #02080ecc;
+  backdrop-filter: blur(4px);
+}
+.dialog-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+.danger-icon {
+  color: var(--danger);
+  background: #5b29334a;
+  border: 1px solid #9d455955;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+}
+.confirm-dialog h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.confirm-dialog > p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 24px 0 12px;
+  cursor: pointer;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+}

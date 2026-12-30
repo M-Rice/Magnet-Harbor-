@@ -1,0 +1,201 @@
+@media (min-width: 1500px) {
+  .shell-content {
+    padding: 0 35px;
+  }
+  .page-intro {
+    padding-top: 58px;
+  }
+  .task-section {
+    min-height: 410px;
+  }
+}
+@media (max-width: 1000px) {
+  .topbar {
+    padding: 0 30px;
+    gap: 35px;
+  }
+  .shell-content {
+    padding: 0 30px;
+  }
+  .transfer-summary {
+    gap: 25px;
+  }
+  .transfer-summary > p {
+    display: none;
+  }
+  .task-title-line {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .task-title {
+    max-width: 100%;
+  }
+  .transfer-info {
+    width: 120px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 20px;
+    height: 74px;
+    gap: 18px;
+  }
+  .topbar nav {
+    display: none;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .connection {
+    font-size: 10px;
+  }
+  .shell-content {
+    padding: 0 20px;
+  }
+  .page-intro {
+    padding: 32px 0 26px;
+  }
+  .page-intro p {
+    font-size: 12px;
+    max-width: 230px;
+    line-height: 1.8;
+  }
+  .workspace-label {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.6px;
+  }
+  .add-panel {
+    padding: 20px 15px 15px;
+  }
+  .quiet-label {
+    display: none;
+  }
+  .add-heading {
+    margin-bottom: 16px;
+  }
+  .magnet-field {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 8px;
+  }
+  .magnet-field input {
+    font-size: 16px;
+    width: calc(100% - 36px);
+    flex: auto;
+  }
+  .magnet-field .primary-button {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .input-hint {
+    font-size: 10px;
+  }
+  .transfer-summary {
+    gap: 17px;
+    justify-content: space-between;
+    padding: 23px 0;
+  }
+  .transfer-summary > div {
+    gap: 8px;
+  }
+  .metric-icon {
+    display: none;
+  }
+  .transfer-summary strong {
+    font-size: 18px;
+  }
+  .transfer-summary em {
+    font-size: 9px;
+    margin-left: 3px;
+  }
+  .transfer-summary small {
+    font-size: 10px;
+  }
+  .section-heading h2 {
+    font-size: 16px;
+  }
+  .search-field {
+    padding: 0 9px;
+  }
+  .search-field input {
+    width: 104px;
+    font-size: 12px;
+  }
+  .filter-bar {
+    gap: 20px;
+    overflow-x: auto;
+  }
+  .filter-bar button {
+    font-size: 11px;
+  }
+  .task-row {
+    gap: 11px;
+    flex-wrap: wrap;
+    padding: 21px 0;
+  }
+  .task-icon {
+    width: 36px;
+    height: 42px;
+  }
+  .task-main {
+    flex-basis: calc(100% - 50px);
+  }
+  .task-title {
+    font-size: 13px;
+  }
+  .task-secondary {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .transfer-info {
+    margin-left: 47px;
+    text-align: left;
+    width: auto;
+    flex: 1;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .transfer-info > span {
+    margin: 0;
+  }
+  .transfer-info strong {
+    font-size: 11px;
+  }
+  .row-controls {
+    min-width: 0;
+  }
+  .row-controls .icon-button {
+    min-height: 44px;
+  }
+  .empty-state {
+    padding: 34px 0;
+  }
+  .empty-state h3 {
+    font-size: 14px;
+  }
+  .empty-state p {
+    font-size: 11px;
+  }
+  .task-section {
+    padding-top: 25px;
+  }
+  .disk-summary {
+    font-size: 9px;
+  }
+  footer {
+    margin-top: 28px;
+    font-size: 9px;
+  }
+}
